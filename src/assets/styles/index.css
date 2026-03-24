@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e5e7eb;
+  background: #0b0d10;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at top left, rgba(127, 170, 59, 0.06), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.035), transparent 22%),
+    linear-gradient(135deg, #08090c 0%, #0b0d10 40%, #101418 100%);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lex-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(19, 23, 28, 0.96) 0%,
+    rgba(14, 18, 22, 0.96) 100%
+  );
+  border: 1px solid rgba(192, 199, 207, 0.12);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.lex-panel-soft {
+  background: rgba(17, 21, 26, 0.88);
+  border: 1px solid rgba(192, 199, 207, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+}
+
+.lex-border-green {
+  border-color: rgba(127, 170, 59, 0.35);
+}
+
+.lex-accent {
+  color: #7faa3b;
+}
+
+.lex-accent-bg {
+  background: #7faa3b;
+  color: #0b0d10;
+}
+
+.lex-accent-soft {
+  background: rgba(127, 170, 59, 0.1);
+  color: #b8d48a;
+  border: 1px solid rgba(127, 170, 59, 0.24);
+}
+
+.lex-title {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lex-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.lex-button-primary {
+  background: linear-gradient(180deg, #8db649 0%, #6f9831 100%);
+  color: #0b0d10;
+  border: 1px solid rgba(127, 170, 59, 0.4);
+  box-shadow: 0 6px 16px rgba(127, 170, 59, 0.16);
+}
+
+.lex-button-primary:hover {
+  filter: brightness(1.05);
+}
+
+.lex-button-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: #d1d5db;
+  border: 1px solid rgba(192, 199, 207, 0.14);
+}
+
+.lex-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(127, 170, 59, 0.22);
+}
+
+.lex-navbar {
+  background:
+    linear-gradient(90deg, rgba(10, 12, 15, 0.96), rgba(18, 22, 27, 0.96), rgba(10, 12, 15, 0.96));
+  border-bottom: 1px solid rgba(192, 199, 207, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.lex-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(192, 199, 207, 0.1);
+}
+
+.lex-pill-active {
+  background: linear-gradient(180deg, #20262d 0%, #151a1f 100%);
+  color: #d9e8ba;
+  border: 1px solid rgba(127, 170, 59, 0.28);
+}
+
+.lex-subtle-glow {
+  box-shadow: 0 0 0 1px rgba(127, 170, 59, 0.1);
+}
+
+svg {
+  display: block;
+}
