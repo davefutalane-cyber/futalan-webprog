@@ -1,12 +1,12 @@
 const Logo = () => {
   return (
     <div className="flex items-center gap-4">
-      <div className="lex-panel-soft lex-border-green flex h-16 w-16 items-center justify-center rounded-xl p-2">
+      <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-[#9fb57a]/30 bg-[#0f1318] p-2 shadow-lg">
         <svg
           viewBox="0 0 100 100"
           className="h-full w-full object-contain"
           xmlns="http://www.w3.org/2000/svg"
-          aria-label="Lex Corp inspired logo"
+          aria-label="Logo"
           role="img"
         >
           <defs>
@@ -20,16 +20,6 @@ const Logo = () => {
               <stop offset="0%" stopColor="#a8c96a" />
               <stop offset="100%" stopColor="#5e7d2d" />
             </linearGradient>
-
-            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feDropShadow
-                dx="0"
-                dy="0"
-                stdDeviation="2"
-                floodColor="#8db649"
-                floodOpacity="0.28"
-              />
-            </filter>
           </defs>
 
           <rect
@@ -51,7 +41,6 @@ const Logo = () => {
           <path
             d="M57 24 L76 24 L76 78 L57 78 L57 68 L66 68 L66 34 L57 34 Z"
             fill="url(#innerGrad)"
-            filter="url(#softGlow)"
           />
 
           <path
@@ -62,11 +51,11 @@ const Logo = () => {
         </svg>
       </div>
 
-      <div className="min-w-0">
-        <h1 className="lex-title truncate text-lg font-extrabold text-zinc-100">
+      <div>
+        <h1 className="text-2xl font-black uppercase tracking-[0.12em] text-zinc-100">
           Lex Luthor Corporation
         </h1>
-        <p className="truncate text-xs uppercase tracking-[0.35em] text-[#9fb57a]">
+        <p className="text-xs uppercase tracking-[0.35em] text-[#9fb57a]">
           Executive Systems Division
         </p>
       </div>

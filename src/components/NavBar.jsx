@@ -7,25 +7,23 @@ const links = [
   { label: "Articles", to: "/articles" },
 ];
 
-const Navbar = () => {
+const NavBar = () => {
   return (
-    <header className="lex-navbar sticky top-0 z-50">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070b10]/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
-        <div className="max-w-[520px] flex-1">
-          <Logo />
-        </div>
+        <Logo />
 
-        <nav className="lex-pill shrink-0 rounded-xl px-2 py-2">
+        <nav className="rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
           <div className="flex items-center gap-2">
             {links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `rounded-lg px-5 py-2 text-sm font-semibold uppercase tracking-[0.2em] transition ${
+                  `rounded-xl px-5 py-2 text-sm font-semibold uppercase tracking-[0.2em] transition ${
                     isActive
-                      ? "lex-pill-active"
-                      : "text-zinc-300 hover:bg-white/5 hover:text-[#cdd8b7]"
+                      ? "border border-[#9fb57a]/40 bg-[#9fb57a]/10 text-[#dce7c4]"
+                      : "text-zinc-300 hover:bg-white/5 hover:text-white"
                   }`
                 }
               >
@@ -39,4 +37,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default NavBar;

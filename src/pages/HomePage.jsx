@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 
 const stats = [
-  { label: "Active Systems", value: "24+" },
-  { label: "Global Sectors", value: "12" },
-  { label: "Core Divisions", value: "36" },
-  { label: "Strategic Clients", value: "08" },
+  { value: "24+", label: "Active Systems" },
+  { value: "12", label: "Global Sectors" },
+  { value: "36", label: "Core Divisions" },
+  { value: "08", label: "Strategic Clients" },
 ];
 
 const features = [
@@ -24,87 +24,89 @@ const features = [
 
 const HomePage = () => {
   return (
-    <div className="space-y-10">
-      <section className="grid gap-8 lg:grid-cols-2">
-        <div className="lex-panel rounded-2xl p-8">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#7faa3b]/30 bg-[#7faa3b]/10 px-3 py-1">
+    <div className="space-y-7">
+      <section className="grid gap-5 lg:grid-cols-[1fr_0.95fr]">
+        <div className="rounded-[26px] border border-white/10 bg-[#081018]/90 p-6 shadow-xl md:p-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#8db649]/30 bg-[#8db649]/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#b9d48a]">
             <span className="h-2 w-2 rounded-full bg-[#8db649]" />
-            <span className="text-[11px] uppercase tracking-[0.3em] text-[#b7cf8d]">
-              Corporate Systems Online
-            </span>
+            Corporate Systems Online
           </div>
 
-          <p className="mb-4 text-sm uppercase tracking-[0.35em] text-[#9fb57a]">
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.38em] text-[#b9d48a]">
             Lex Corp Initiative
           </p>
 
-          <h1 className="mb-5 text-4xl font-black leading-tight text-white md:text-6xl">
+          <h1 className="mt-4 max-w-xl text-5xl font-black leading-[1.05] text-white md:text-6xl">
             Strategic systems for executive intelligence.
           </h1>
 
-          <p className="mb-8 max-w-xl text-base leading-8 text-zinc-300">
+          <p className="mt-6 max-w-xl text-sm leading-9 text-zinc-300 md:text-base">
             Lex Corp presents a controlled corporate interface shaped by dark
             graphite surfaces, steel-toned details, and restrained green system
             accents. The result is a futuristic identity that feels powerful,
             refined, and comfortable to look at.
           </p>
 
-          <div className="flex flex-wrap gap-4">
-            <Link
-              to="/about"
-              className="lex-button-primary rounded-lg px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] transition"
-            >
-              Explore Division
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/articles">
+              <button className="rounded-xl bg-[#8db649] px-6 py-3 text-xs font-bold uppercase tracking-[0.24em] text-black transition hover:bg-[#7aa63c]">
+                Explore Division
+              </button>
             </Link>
 
-            <Link
-              to="/articles"
-              className="lex-button-secondary rounded-lg px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] transition"
-            >
-              Research Archive
+            <Link to="/about">
+              <button className="rounded-xl border border-white/15 bg-transparent px-6 py-3 text-xs font-bold uppercase tracking-[0.24em] text-zinc-100 transition hover:border-[#8db649]/40 hover:bg-white/5">
+                Research Archive
+              </button>
             </Link>
           </div>
         </div>
 
-        <div className="lex-panel overflow-hidden rounded-2xl">
+        <div className="overflow-hidden rounded-[26px] border border-white/10 bg-[#081018]/90 shadow-xl">
           <img
-            src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1400&q=80"
-            alt="Corporate control room"
-            className="h-full min-h-[360px] w-full object-cover opacity-70"
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+            alt="Corporate workstation"
+            className="h-full min-h-[420px] w-full object-cover"
           />
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
-          <div key={item.label} className="lex-panel rounded-2xl p-6">
-            <p className="text-4xl font-black text-white">{item.value}</p>
-            <p className="mt-3 text-sm uppercase tracking-[0.28em] text-[#9fb57a]">
+          <div
+            key={item.label}
+            className="rounded-[22px] border border-white/10 bg-[#081018]/90 p-5 shadow-lg"
+          >
+            <h2 className="text-5xl font-black leading-none text-white">
+              {item.value}
+            </h2>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#b9d48a]">
               {item.label}
             </p>
           </div>
         ))}
       </section>
 
-      <section className="space-y-5">
+      <section className="space-y-4">
         <div>
-          <p className="text-sm uppercase tracking-[0.35em] text-[#9fb57a]">
+          <p className="text-xs font-semibold uppercase tracking-[0.38em] text-[#b9d48a]">
             Core Advantages
           </p>
-          <h2 className="mt-2 text-3xl font-black text-white">
+          <h2 className="mt-2 text-4xl font-black leading-tight text-white">
             A colder and more executive design direction
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3">
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="lex-panel rounded-2xl p-6 transition hover:-translate-y-1"
+              className="rounded-[22px] border border-white/10 bg-[#081018]/90 p-6 shadow-lg"
             >
-              <div className="mb-5 h-1 w-20 rounded-full bg-[#7faa3b]" />
-              <h3 className="text-xl font-bold text-white">{feature.title}</h3>
-              <p className="mt-4 leading-8 text-zinc-300">{feature.text}</p>
+              <h3 className="text-2xl font-bold text-white">{feature.title}</h3>
+              <p className="mt-4 text-sm leading-8 text-zinc-300">
+                {feature.text}
+              </p>
             </article>
           ))}
         </div>
