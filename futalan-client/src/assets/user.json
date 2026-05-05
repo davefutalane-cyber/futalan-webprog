@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "firstName": "Andrea",
+    "lastName": "Dela Cruz",
+    "email": "andrea.delacruz@example.com",
+    "username": "andreadc",
+    "password": "password123",
+    "contactNumber": "09171234567",
+    "age": "21",
+    "role": "Admin",
+    "gender": "Female",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "firstName": "Miguel",
+    "lastName": "Santos",
+    "email": "miguel.santos@example.com",
+    "username": "miguelsantos",
+    "password": "password123",
+    "contactNumber": "09181234567",
+    "age": "24",
+    "role": "Editor",
+    "gender": "Male",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "firstName": "Janelle",
+    "lastName": "Reyes",
+    "email": "janelle.reyes@example.com",
+    "username": "jreyes",
+    "password": "password123",
+    "contactNumber": "09191234567",
+    "age": "23",
+    "role": "Viewer",
+    "gender": "Female",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "firstName": "Paolo",
+    "lastName": "Garcia",
+    "email": "paolo.garcia@example.com",
+    "username": "paolog",
+    "password": "password123",
+    "contactNumber": "09201234567",
+    "age": "22",
+    "role": "Viewer",
+    "gender": "Male",
+    "status": "Inactive"
+  },
+  {
+    "id": 5,
+    "firstName": "Bianca",
+    "lastName": "Torres",
+    "email": "bianca.torres@example.com",
+    "username": "biancat",
+    "password": "password123",
+    "contactNumber": "09211234567",
+    "age": "25",
+    "role": "Editor",
+    "gender": "Female",
+    "status": "Active"
+  },
+  {
+    "id": 6,
+    "firstName": "Carlo",
+    "lastName": "Flores",
+    "email": "carlo.flores@example.com",
+    "username": "carlof",
+    "password": "password123",
+    "contactNumber": "09221234567",
+    "age": "26",
+    "role": "Admin",
+    "gender": "Male",
+    "status": "Inactive"
+  }
+]
