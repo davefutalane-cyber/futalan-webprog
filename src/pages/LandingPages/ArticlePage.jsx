@@ -1,9 +1,16 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Button from "../../components/Button";
-import articles from "../../assets/article-content";
+import { getArticles } from "../../services/ArticleService";
 
 function ArticlePage() {
   const { name } = useParams();
+  const [articles, setArticles] = useState(() => getArticles());
+
+  useEffect(() => {
+    setArticles(getArticles());
+  }, []);
+
   const article = articles.find((article) => article.name === name);
 
   if (!article) {

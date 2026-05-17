@@ -12,12 +12,39 @@ import SignUpPage from "./pages/AuthPages/SignUpPage";
 import DashboardPage from "./pages/DashboardPages/Dashboardpage";
 import ReportsPage from "./pages/DashboardPages/ReportPages";
 import UsersPage from "./pages/DashboardPages/UserPage";
+import DashArticleListPage from "./pages/DashboardPages/DashArticleListPage";
+import { getCurrentSession } from "./services/UserService";
 
+const RequireAuth = ({ children }) => {
+  const session = getCurrentSession();
+
+  if (!session) {
+    return <Navigate to="/signin" replace />;
+  }
+
+  return children;
+};
+
+const RequireAdmin = ({ children }) => {
+  const session = getCurrentSession();
+
+  if (!session) {
+    return <Navigate to="/signin" replace />;
+  }
+
+  if (session.user.role !== "Admin") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+};
+  
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
     errorElement: <NotFoundPage />,
+    
     children: [
       {
         index: true,
@@ -69,7 +96,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: <DashLayout />,
+    element: (
+      <RequireAuth>
+        <DashLayout />
+      </RequireAuth>
+    ),
     errorElement: <NotFoundPage />,
     children: [
       {
@@ -81,8 +112,20 @@ const router = createBrowserRouter([
         element: <ReportsPage />,
       },
       {
+        path: "articles",
+        element: <DashArticleListPage />,
+      },
+      {
+        path: "article",
+        element: <DashArticleListPage />,
+      },
+      {
         path: "users",
-        element: <UsersPage />,
+        element: (
+          <RequireAdmin>
+            <UsersPage />
+          </RequireAdmin>
+        ),
       },
     ],
   },

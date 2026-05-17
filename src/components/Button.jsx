@@ -6,7 +6,7 @@ const Button = ({ children, className = "", ...props }) => {
       {...props}
     >
       {children}
-    </button>
+    </button> 
   );
 };
 

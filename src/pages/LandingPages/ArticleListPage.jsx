@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import ArticleList from "../../components/ArticleList";
-import articles from "../../assets/article-content";
+import { getArticles } from "../../services/ArticleService";
 
 const ArticleListPage = () => {
+  const [articles, setArticles] = useState(() => getArticles());
+
+  useEffect(() => {
+    setArticles(getArticles());
+  }, []);
+
   return (
     <div className="flex w-full flex-col gap-6">
       <section className="rounded-[2rem] border border-white/10 bg-[#081018]/90 px-6 py-8 shadow-xl sm:px-8">
