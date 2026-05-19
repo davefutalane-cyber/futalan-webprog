@@ -1,9 +1,27 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { loginUser } from "../../services/UserService";
 
 const SignInPage = () => {
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+
+  const updateForm = (field, value) => {
+    setForm((currentForm) => ({ ...currentForm, [field]: value }));
+    setError("");
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Signed in!");
+
+    try {
+      await loginUser(form);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -26,6 +44,8 @@ const SignInPage = () => {
           type="email"
           required
           placeholder="Enter your email"
+          value={form.email}
+          onChange={(event) => updateForm("email", event.target.value)}
           className="w-full rounded-xl border border-white/10 bg-[#081018] px-4 py-3 text-white"
         />
       </div>
@@ -38,9 +58,17 @@ const SignInPage = () => {
           type="password"
           required
           placeholder="Enter your password"
+          value={form.password}
+          onChange={(event) => updateForm("password", event.target.value)}
           className="w-full rounded-xl border border-white/10 bg-[#081018] px-4 py-3 text-white"
         />
       </div>
+
+      {error && (
+        <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {error}
+        </p>
+      )}
 
       <button className="w-full rounded-xl bg-[#8db649] py-3 font-bold text-black">
         Sign In

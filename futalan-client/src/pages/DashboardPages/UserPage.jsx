@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -17,11 +17,22 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { DataGrid } from '@mui/x-data-grid';
-import initialUsers from '../../assets/user.json';
+import { createUser, getUsers, updateUser } from '../../services/UserService';
 
 const roleOptions = ['All', 'Admin', 'Editor', 'Viewer'];
 const genderOptions = ['All', 'Male', 'Female'];
 const statusOptions = ['All', 'Active', 'Inactive'];
+const statCardSx = {
+  position: 'relative',
+  overflow: 'hidden',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    inset: '0 auto 0 0',
+    width: 4,
+    background: '#8db649',
+  },
+};
 
 const blankForm = {
   firstName: '',
@@ -73,7 +84,7 @@ const validateUser = (user) => {
 };
 
 const UsersPage = () => {
-  const [users, setUsers] = useState(initialUsers);
+  const [users, setUsers] = useState([]);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('All');
   const [genderFilter, setGenderFilter] = useState('All');
@@ -83,6 +94,13 @@ const UsersPage = () => {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
   const [editErrors, setEditErrors] = useState({});
+  const [pageError, setPageError] = useState('');
+
+  useEffect(() => {
+    getUsers()
+      .then(setUsers)
+      .catch((error) => setPageError(error.message));
+  }, []);
 
   const filteredUsers = useMemo(
     () =>
@@ -116,7 +134,7 @@ const UsersPage = () => {
     setEditErrors((currentErrors) => ({ ...currentErrors, [field]: '' }));
   };
 
-  const handleAddUser = () => {
+  const handleAddUser = async () => {
     const errors = validateUser(form);
 
     if (Object.keys(errors).length) {
@@ -124,35 +142,44 @@ const UsersPage = () => {
       return;
     }
 
-    const nextId = Math.max(...users.map((user) => user.id)) + 1;
-
-    setUsers((currentUsers) => [
-      ...currentUsers,
-      {
+    try {
+      const createdUser = await createUser({
         ...form,
-        id: nextId,
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim(),
         email: form.email.trim(),
         username: form.username.trim(),
-      },
-    ]);
-    setForm(blankForm);
-    setFormErrors({});
-    setIsAddDialogOpen(false);
+      });
+
+      setUsers((currentUsers) => [...currentUsers, createdUser]);
+      setForm(blankForm);
+      setFormErrors({});
+      setIsAddDialogOpen(false);
+    } catch (error) {
+      setFormErrors({ email: error.message });
+    }
   };
 
-  const handleDisableUser = (userId) => {
-    setUsers((currentUsers) =>
-      currentUsers.map((user) =>
-        user.id === userId
-          ? {
-              ...user,
-              status: user.status === 'Active' ? 'Inactive' : 'Active',
-            }
-          : user
-      )
-    );
+  const handleDisableUser = async (userId) => {
+    const user = users.find((item) => item.id === userId);
+
+    if (!user) {
+      return;
+    }
+
+    const updatedUser = {
+      ...user,
+      status: user.status === 'Active' ? 'Inactive' : 'Active',
+    };
+
+    try {
+      const savedUser = await updateUser(userId, updatedUser);
+      setUsers((currentUsers) =>
+        currentUsers.map((item) => (item.id === userId ? savedUser : item))
+      );
+    } catch (error) {
+      setPageError(error.message);
+    }
   };
 
   const handleEditUser = (user) => {
@@ -160,7 +187,7 @@ const UsersPage = () => {
     setEditErrors({});
   };
 
-  const handleSaveUser = () => {
+  const handleSaveUser = async () => {
     const errors = validateUser(editingUser);
 
     if (Object.keys(errors).length) {
@@ -168,12 +195,18 @@ const UsersPage = () => {
       return;
     }
 
-    setUsers((currentUsers) =>
-      currentUsers.map((user) =>
-        user.id === editingUser.id ? editingUser : user
-      )
-    );
-    setEditingUser(null);
+    try {
+      const savedUser = await updateUser(editingUser.id, editingUser);
+
+      setUsers((currentUsers) =>
+        currentUsers.map((user) =>
+          user.id === editingUser.id ? savedUser : user
+        )
+      );
+      setEditingUser(null);
+    } catch (error) {
+      setEditErrors({ email: error.message });
+    }
   };
 
   const columns = [
@@ -224,15 +257,29 @@ const UsersPage = () => {
 
   return (
     <Box sx={{ display: 'grid', gap: 3 }}>
-      <Box>
-        <Typography variant="overline" color="primary.main" fontWeight={700}>
+      <Box
+        sx={{
+          border: '1px solid rgba(255,255,255,0.1)',
+          borderRadius: 2,
+          background:
+            'linear-gradient(135deg, rgba(141,182,73,0.14), rgba(8,16,24,0.9) 45%, rgba(13,21,31,0.96))',
+          p: { xs: 2.5, md: 3 },
+        }}
+      >
+        <Typography variant="overline" sx={{ color: '#b9d48a' }} fontWeight={700}>
+          Identity Access
         </Typography>
-        <Typography variant="h4" fontWeight={700} gutterBottom>
+        <Typography variant="h4" fontWeight={900} gutterBottom>
           Users Management
         </Typography>
-        <Typography color="text.secondary">
-        
+        <Typography color="text.secondary" sx={{ maxWidth: 640 }}>
+          Maintain staff profiles, access roles, and account status from a single administrative console.
         </Typography>
+        {pageError && (
+          <Typography color="error" sx={{ mt: 1 }}>
+            {pageError}
+          </Typography>
+        )}
       </Box>
 
       <Box
@@ -245,7 +292,7 @@ const UsersPage = () => {
           },
         }}
       >
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Filtered Users
@@ -256,7 +303,7 @@ const UsersPage = () => {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Active Users
@@ -267,7 +314,7 @@ const UsersPage = () => {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Roles
@@ -306,7 +353,15 @@ const UsersPage = () => {
                 setFormErrors({});
                 setIsAddDialogOpen(true);
               }}
-              sx={{ minWidth: 120 }}
+              sx={{
+                minWidth: 120,
+                bgcolor: '#8db649',
+                color: '#05070c',
+                fontWeight: 800,
+                textTransform: 'none',
+                borderRadius: 2,
+                '&:hover': { bgcolor: '#7aa63c' },
+              }}
             >
               Add User
             </Button>

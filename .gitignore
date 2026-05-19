@@ -6,11 +6,27 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+vite-dev.log
+vite-dev.err.log
+futalan-server/server.log
+futalan-server/server.err.log
 
+# Dependencies
 node_modules
+node_modules/
+futalan-client/node_modules/
+futalan-server/node_modules/
+
+# Build output
 dist
 dist-ssr
+
+# Environment files
+.env
+*.env
 *.local
+futalan-client/.env
+futalan-server/.env
 
 # Editor directories and files
 .vscode/*

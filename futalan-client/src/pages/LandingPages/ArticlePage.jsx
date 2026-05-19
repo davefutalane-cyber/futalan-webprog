@@ -1,17 +1,61 @@
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import Button from "../../components/Button";
-import articles from "../../assets/article-content";
+import { getArticles, getCachedArticles } from "../../services/ArticleService";
+
+const formatSlug = (slug) =>
+  slug
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 
 function ArticlePage() {
   const { name } = useParams();
-  const article = articles.find((article) => article.name === name);
+  const [articles, setArticles] = useState(() => getCachedArticles());
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const loadArticles = async () => {
+      try {
+        setArticles(await getArticles());
+        setErrorMessage("");
+      } catch (error) {
+        setErrorMessage(error.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadArticles();
+  }, []);
+
+  const article = useMemo(
+    () => articles.find((articleItem) => articleItem.name === name),
+    [articles, name]
+  );
+
+  if (!article && isLoading) {
+    return (
+      <div className="flex w-full flex-col gap-6">
+        <section className="rounded-[2rem] border border-white/10 bg-[#081018]/90 px-6 py-8 shadow-xl sm:px-8">
+          <h1 className="text-3xl font-bold text-white">Loading article...</h1>
+          <p className="mt-3 text-sm text-zinc-400">
+            Fetching the latest article records from MongoDB.
+          </p>
+        </section>
+      </div>
+    );
+  }
 
   if (!article) {
     return (
       <div className="flex w-full flex-col gap-6">
         <section className="rounded-[2rem] border border-white/10 bg-[#081018]/90 px-6 py-8 shadow-xl sm:px-8">
           <div className="max-w-3xl">
-            <h1 className="text-3xl font-bold text-white">Article not found</h1>
+            <h1 className="text-3xl font-bold text-white">
+              Article not found
+            </h1>
             <div className="mt-6">
               <Link to="/articles">
                 <Button>Back to Articles</Button>
@@ -25,6 +69,12 @@ function ArticlePage() {
 
   return (
     <div className="flex w-full flex-col gap-6">
+      {errorMessage && (
+        <section className="rounded-2xl border border-white/10 bg-[#081018]/90 px-5 py-4 text-sm text-zinc-400">
+          {errorMessage}
+        </section>
+      )}
+
       <section className="rounded-[2rem] border border-white/10 bg-[#081018]/90 px-6 py-8 shadow-xl sm:px-8">
         <div className="max-w-3xl">
           <div className="mb-4">
@@ -42,10 +92,7 @@ function ArticlePage() {
           </h1>
 
           <p className="mt-2 text-sm text-zinc-500">
-            {article.name
-              .split("-")
-              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-              .join(" ")}
+            {formatSlug(article.name)}
           </p>
         </div>
       </section>

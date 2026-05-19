@@ -15,6 +15,18 @@ const visits = [220, 248, 265, 292, 318, 344];
 const completedReports = [12, 18, 19, 23, 26, 31];
 const departmentLabels = ['IT', 'Marketing', 'Finance', 'Operations'];
 const departmentScores = [92, 84, 88, 79];
+const chartColors = ['#8db649', '#38bdf8', '#f59e0b', '#c084fc'];
+const statCardSx = {
+  position: 'relative',
+  overflow: 'hidden',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    inset: '0 auto 0 0',
+    width: 4,
+    background: '#8db649',
+  },
+};
 
 const reportItems = [
   {
@@ -54,21 +66,38 @@ const ReportsPage = () => {
           flexWrap: 'wrap',
           gap: 2,
           justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          border: '1px solid rgba(255,255,255,0.1)',
+          borderRadius: 2,
+          background:
+            'linear-gradient(135deg, rgba(141,182,73,0.14), rgba(8,16,24,0.9) 45%, rgba(13,21,31,0.96))',
+          p: { xs: 2.5, md: 3 },
         }}
       >
         <Box>
-          <Typography variant="overline" color="primary.main" fontWeight={700}>
-
+          <Typography variant="overline" sx={{ color: '#b9d48a' }} fontWeight={700}>
+            Operations Brief
           </Typography>
-          <Typography variant="h4" fontWeight={700} gutterBottom>
+          <Typography variant="h4" fontWeight={900} gutterBottom>
             Reports Summary
           </Typography>
-          <Typography color="text.secondary">
-      
+          <Typography color="text.secondary" sx={{ maxWidth: 640 }}>
+            Exportable performance intelligence for activity, report readiness, and department quality scores.
           </Typography>
         </Box>
 
-        <Button variant="contained" onClick={() => window.print()}>
+        <Button
+          variant="contained"
+          onClick={() => window.print()}
+          sx={{
+            bgcolor: '#8db649',
+            color: '#05070c',
+            fontWeight: 800,
+            textTransform: 'none',
+            borderRadius: 2,
+            '&:hover': { bgcolor: '#7aa63c' },
+          }}
+        >
           Print PDF
         </Button>
       </Box>
@@ -76,14 +105,14 @@ const ReportsPage = () => {
       <Box className="print-report" sx={{ display: 'grid', gap: 3 }}>
         <Card className="print-header">
           <CardContent>
-            <Typography variant="overline" color="primary.main" fontWeight={700}>
-
+            <Typography variant="overline" sx={{ color: '#b9d48a' }} fontWeight={700}>
+              Lex Corp Systems
             </Typography>
-            <Typography variant="h4" fontWeight={700}>
+            <Typography variant="h4" fontWeight={900}>
               System Activity Report
             </Typography>
             <Typography color="text.secondary">
-  
+              Consolidated command report for the current dashboard cycle.
             </Typography>
           </CardContent>
         </Card>
@@ -98,7 +127,7 @@ const ReportsPage = () => {
             },
           }}
         >
-          <Card>
+          <Card sx={statCardSx}>
             <CardContent>
               <Typography color="text.secondary" variant="body2">
                 Total Visits
@@ -112,7 +141,7 @@ const ReportsPage = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card sx={statCardSx}>
             <CardContent>
               <Typography color="text.secondary" variant="body2">
                 Completed Reports
@@ -126,7 +155,7 @@ const ReportsPage = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card sx={statCardSx}>
             <CardContent>
               <Typography color="text.secondary" variant="body2">
                 Department Score
@@ -160,6 +189,7 @@ const ReportsPage = () => {
               </Typography>
               <LineChart
                 height={310}
+                colors={chartColors}
                 series={[
                   { data: visits, label: 'Visits' },
                   { data: completedReports, label: 'Reports' },
@@ -179,6 +209,7 @@ const ReportsPage = () => {
               </Typography>
               <PieChart
                 height={250}
+                colors={chartColors}
                 series={[
                   {
                     innerRadius: 40,
@@ -212,6 +243,7 @@ const ReportsPage = () => {
               </Typography>
               <BarChart
                 height={280}
+                colors={chartColors}
                 series={[{ data: departmentScores, label: 'Score' }]}
                 xAxis={[{ data: departmentLabels, scaleType: 'band' }]}
               />

@@ -26,6 +26,18 @@ import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 const departmentLabels = ['IT', 'Marketing', 'Finance', 'Operations'];
 const statusLabels = ['All', 'Active', 'Inactive'];
 const visitGoal = 360;
+const chartColors = ['#8db649', '#38bdf8', '#f59e0b', '#c084fc'];
+const statCardSx = {
+  position: 'relative',
+  overflow: 'hidden',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    inset: '0 auto 0 0',
+    width: 4,
+    background: '#8db649',
+  },
+};
 
 const columns = [
   { field: 'id', headerName: 'ID', width: 70 },
@@ -245,17 +257,23 @@ function DashboardPage() {
           flexWrap: 'wrap',
           gap: 2,
           justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          border: '1px solid rgba(255,255,255,0.1)',
+          borderRadius: 2,
+          background:
+            'linear-gradient(135deg, rgba(141,182,73,0.14), rgba(8,16,24,0.9) 45%, rgba(13,21,31,0.96))',
+          p: { xs: 2.5, md: 3 },
         }}
       >
         <Box>
-          <Typography variant="overline" color="primary.main" fontWeight={700}>
-            Lab Activity 6
+          <Typography variant="overline" sx={{ color: '#b9d48a' }} fontWeight={700}>
+            Executive Intelligence
           </Typography>
-          <Typography variant="h4" fontWeight={700} gutterBottom>
+          <Typography variant="h4" fontWeight={900} gutterBottom>
             Dashboard
           </Typography>
-          <Typography color="text.secondary">
-            Interactive user activity dashboard with filtered metrics and charts.
+          <Typography color="text.secondary" sx={{ maxWidth: 650 }}>
+            A live command view for user activity, department performance, and system engagement signals.
           </Typography>
         </Box>
 
@@ -286,6 +304,31 @@ function DashboardPage() {
                 setStatusFilter(nextStatus);
               }
             }}
+            sx={{
+              border: '1px solid rgba(255,255,255,0.16)',
+              borderRadius: 2,
+              overflow: 'hidden',
+              backgroundColor: 'rgba(4,7,12,0.5)',
+              '& .MuiToggleButton-root': {
+                border: 0,
+                borderRadius: 0,
+                color: '#cbd5e1',
+                fontWeight: 800,
+                px: 2,
+                textTransform: 'none',
+                '&:hover': {
+                  color: '#f8fafc',
+                  backgroundColor: 'rgba(255,255,255,0.07)',
+                },
+                '&.Mui-selected': {
+                  color: '#05070c',
+                  backgroundColor: '#8db649',
+                },
+                '&.Mui-selected:hover': {
+                  backgroundColor: '#9fc85a',
+                },
+              },
+            }}
           >
             {statusLabels.map((status) => (
               <ToggleButton key={status} value={status}>
@@ -307,7 +350,7 @@ function DashboardPage() {
           },
         }}
       >
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Filtered Users
@@ -321,7 +364,7 @@ function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Average Age
@@ -335,7 +378,7 @@ function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Monthly Visits
@@ -351,7 +394,7 @@ function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card sx={statCardSx}>
           <CardContent>
             <Typography color="text.secondary" variant="body2">
               Satisfaction
@@ -383,6 +426,7 @@ function DashboardPage() {
             </Typography>
             <BarChart
               series={[{ data: departmentVisits, label: 'Visits' }]}
+              colors={chartColors}
               height={300}
               xAxis={[
                 {
@@ -403,6 +447,7 @@ function DashboardPage() {
               Distribution of active and inactive users.
             </Typography>
             <PieChart
+              colors={chartColors}
               series={[
                 {
                   data: statusData,
@@ -444,6 +489,7 @@ function DashboardPage() {
             </Typography>
             <LineChart
               height={260}
+              colors={chartColors}
               series={[{ data: activityTrend, label: 'Visits' }]}
               xAxis={[{ scaleType: 'point', data: activityMonths }]}
             />

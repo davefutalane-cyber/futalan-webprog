@@ -1,9 +1,26 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Button from "../../components/Button";
 import ArticleList from "../../components/ArticleList";
-import articles from "../../assets/article-content";
+import { getArticles, getCachedArticles } from "../../services/ArticleService";
 
 const ArticleListPage = () => {
+  const [articles, setArticles] = useState(() => getCachedArticles());
+  const [status, setStatus] = useState("Loading latest articles...");
+
+  useEffect(() => {
+    const loadArticles = async () => {
+      try {
+        setArticles(await getArticles());
+        setStatus("");
+      } catch (error) {
+        setStatus(error.message);
+      }
+    };
+
+    loadArticles();
+  }, []);
+
   return (
     <div className="flex w-full flex-col gap-6">
       <section className="rounded-[2rem] border border-white/10 bg-[#081018]/90 px-6 py-8 shadow-xl sm:px-8">
@@ -36,6 +53,12 @@ const ArticleListPage = () => {
             Article card grid
           </h2>
         </div>
+
+        {status && (
+          <p className="mb-5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-400">
+            {status}
+          </p>
+        )}
 
         <ArticleList articles={articles} />
       </section>
